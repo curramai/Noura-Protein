@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noura Protein Granola — Nutrition Without Compromise</title>
+<meta name="description" content="Noura Protein Granola — Premium high-protein cereals crafted with real ingredients. No added sugar, maximum nutrition. Shop Berry Protein Crunch, Cocoa Fiber Crunch & Almond Protein Granola.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6E2132;
+    --burgundy-dark: #4A1422;
+    --burgundy-light: #8A3248;
+    --cream: #F8F2EA;
+    --blush: #E8D6D8;
+    --blush-light: #F4ECED;
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --white: #FFFFFF;
+    --text-dark: #1C0A0F;
+    --text-mid: #5C3040;
+    --text-light: #9B7080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 40px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(248,242,234,0.96);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(110,33,50,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+
+  nav.scrolled .nav-logo { color: var(--burgundy); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav.scrolled .nav-links a { color: var(--text-mid); }
+
+  .nav-links a:hover { color: var(--gold); }
+  nav.scrolled .nav-links a:hover { color: var(--burgundy); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-size: 12px !important;
+    letter-spacing: 0.14em !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+    transition: background 0.4s;
+  }
+
+  nav.scrolled .nav-hamburger span { background: var(--burgundy); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+  }
+
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-slide.active { opacity: 1; }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    transition: transform 8s ease;
+  }
+
+  .hero-slide.active .hero-bg { transform: scale(1); }
+
+  /* SVG-based food illustrations as backgrounds */
+  .slide-berry .hero-bg { background: linear-gradient(135deg, #6E2132 0%, #4A1422 40%, #8A3248 100%); }
+  .slide-cocoa .hero-bg { background: linear-gradient(135deg, #2C1A0E 0%, #4A2C14 40%, #6B3E1E 100%); }
+  .slide-almond .hero-bg { background: linear-gradient(135deg, #3D2B1A 0%, #6E4A2C 40%, #8B6040 100%); }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8vw;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 1px;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s 0.2s, transform 0.6s 0.2s;
+  }
+
+  .hero-slide.active .hero-badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s 0.35s, transform 0.7s 0.35s;
+  }
+
+  .hero-slide.active .hero-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-tagline {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s 0.5s, transform 0.6s 0.5s;
+  }
+
+  .hero-slide.active .hero-tagline {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border-radius: 1px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .hero-slide.active .hero-btn {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s 0.65s, transform 0.6s 0.65s, background 0.3s;
+  }
+
+  .hero-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px) !important;
+  }
+
+  /* Food bowl illustration area */
+  .hero-bowl-wrap {
+    position: absolute;
+    right: 6vw;
+    bottom: 0;
+    width: min(50vw, 520px);
+    height: 90%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-slide-dots {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* Bowl SVGs */
+  .bowl-svg {
+    width: 100%;
+    max-width: 480px;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+    transition: opacity 0.9s 0.3s, transform 0.9s 0.3s;
+  }
+
+  .hero-slide.active .bowl-svg {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 100px 8vw; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    color: var(--burgundy-dark);
+    line-height: 1.15;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+
+  .divider-gold {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px 0 36px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .about-img-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, var(--blush) 0%, var(--blush-light) 100%);
+  }
+
+  .about-text p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pillar-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pillar-icon svg { width: 16px; height: 16px; }
+
+  .pillar-text h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--burgundy);
+    margin-bottom: 3px;
+  }
+
+  .pillar-text p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ─── BENEFITS ─── */
+  #benefits {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  #benefits .section-title { margin-bottom: 4px; }
+
+  .benefits-sub {
+    font-size: 16px;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border: 1px solid var(--blush);
+    border-radius: 4px;
+    padding: 40px 28px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(110,33,50,0.08);
+    border-color: transparent;
+  }
+
+  .benefit-card:hover::before { transform: scaleX(1); }
+
+  .benefit-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--blush-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .benefit-icon svg { width: 26px; height: 26px; stroke: var(--burgundy); }
+
+  .benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--burgundy-dark);
+    margin-bottom: 10px;
+  }
+
+  .benefit-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ─── PRODUCTS ─── */
+  #products {
+    background: var(--white);
+  }
+
+  .products-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border: 1px solid var(--blush);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 80px rgba(110,33,50,0.12);
+  }
+
+  .product-img {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s;
+  }
+
+  .product-card:hover .product-img-bg { transform: scale(1.04); }
+
+  .product-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 1px;
+  }
+
+  .product-body {
+    padding: 28px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--burgundy-dark);
+    margin-bottom: 6px;
+  }
+
+  .product-tagline {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .nutrition-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .pill {
+    background: var(--blush);
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  .ingredients-list {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--blush);
+  }
+
+  .ingredients-list strong {
+    color: var(--text-mid);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    background: var(--burgundy);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+    border-radius: 2px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn-primary:hover { background: var(--burgundy-dark); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    background: var(--burgundy-dark);
+    color: var(--white);
+    text-align: center;
+  }
+
+  #testimonials .section-eyebrow { color: var(--gold-light); }
+  #testimonials .section-title { color: var(--white); }
+  #testimonials .divider-gold { margin: 24px auto 16px; }
+
+  .rating-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 60px;
+  }
+
+  .stars-big {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .rating-count {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    align-self: flex-end;
+    padding-bottom: 4px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    text-align: left;
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 36px 28px;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .testimonial-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-4px);
+  }
+
+  .testimonial-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+
+  .testimonial-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 28px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(201,168,76,0.4);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .author-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--burgundy); }
+
+  .contact-detail h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail p, .contact-detail a {
+    font-size: 15px;
+    color: var(--text-mid);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+
+  .contact-form .form-group {
+    margin-bottom: 20px;
+  }
+
+  .contact-form label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--blush);
+    border-radius: 2px;
+    padding: 14px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--gold); }
+
+  .contact-form textarea { height: 130px; resize: vertical; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.6);
+    padding: 60px 8vw 36px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 56px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .social-link:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .social-link svg { width: 14px; height: 14px; stroke: rgba(255,255,255,0.7); }
+  .social-link:hover svg { stroke: var(--white); }
+
+  .footer-col h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 10px; }
+
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer-legal { display: flex; gap: 24px; }
+
+  .footer-legal a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.3s;
+  }
+
+  .footer-legal a:hover { color: var(--white); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-up.delay-1 { transition-delay: 0.1s; }
+  .fade-up.delay-2 { transition-delay: 0.2s; }
+  .fade-up.delay-3 { transition-delay: 0.3s; }
+  .fade-up.delay-4 { transition-delay: 0.4s; }
+  .fade-up.delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    section { padding: 70px 6vw; }
+
+    #about, #contact {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .about-visual { aspect-ratio: 16/9; }
+
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+
+    .products-intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(248,242,234,0.98);
+      backdrop-filter: blur(20px);
+      padding: 32px 6vw;
+      gap: 24px;
+    }
+
+    .nav-links.open a { color: var(--text-mid); font-size: 15px; }
+
+    .hero-bowl-wrap { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">NOURA</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Shop Now</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-slides">
+
+    <!-- Slide 1: Berry -->
+    <div class="hero-slide slide-berry active" id="slide-0">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <!-- Decorative berry scatter -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.12" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice">
+        <circle cx="900" cy="200" r="6" fill="#E8747A"/><circle cx="1050" cy="320" r="4" fill="#7C3C8C"/>
+        <circle cx="1150" cy="180" r="8" fill="#E8747A"/><circle cx="980" cy="450" r="5" fill="#4A7FC1"/>
+        <circle cx="820" cy="350" r="7" fill="#7C3C8C"/><circle cx="1200" cy="500" r="4" fill="#E8747A"/>
+        <circle cx="1100" cy="620" r="6" fill="#4A7FC1"/><circle cx="750" cy="500" r="5" fill="#7C3C8C"/>
+      </svg>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          Premium Protein Cereal
+        </div>
+        <h1 class="hero-title">Berry Protein<br><em>Crunch</em></h1>
+        <p class="hero-tagline">20g Protein &nbsp;•&nbsp; No Added Sugar &nbsp;•&nbsp; Real Fruit</p>
+        <a href="#berry" class="hero-btn">Shop Now</a>
+      </div>
+      <div class="hero-bowl-wrap">
+        <svg class="bowl-svg" viewBox="0 0 480 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- bowl shadow -->
+          <ellipse cx="240" cy="440" rx="180" ry="20" fill="rgba(0,0,0,0.3)"/>
+          <!-- bowl base -->
+          <path d="M60 230 Q60 400 240 420 Q420 400 420 230 Z" fill="#F0EBE3"/>
+          <path d="M60 230 Q60 400 240 420 Q420 400 420 230" stroke="#D4C5B5" stroke-width="2" fill="none"/>
+          <!-- bowl rim -->
+          <ellipse cx="240" cy="230" rx="180" ry="40" fill="#E8E0D5"/>
+          <ellipse cx="240" cy="228" rx="176" ry="37" fill="#F5F0EA"/>
+          <!-- yogurt -->
+          <ellipse cx="240" cy="280" rx="155" ry="85" fill="#FFFEF9"/>
+          <!-- granola clusters -->
+          <g opacity="0.9">
+            <rect x="140" y="260" width="18" height="12" rx="3" fill="#C8924A" transform="rotate(-15 140 260)"/>
+            <rect x="170" y="275" width="22" height="10" rx="3" fill="#B8823A" transform="rotate(10 170 275)"/>
+            <rect x="220" y="258" width="16" height="11" rx="3" fill="#D4A060" transform="rotate(-8 220 258)"/>
+            <rect x="255" y="265" width="20" height="12" rx="3" fill="#C8924A" transform="rotate(20 255 265)"/>
+            <rect x="290" y="270" width="18" height="10" rx="3" fill="#B87830" transform="rotate(-12 290 270)"/>
+            <rect x="150" y="288" width="15" height="10" rx="3" fill="#D4A060" transform="rotate(8 150 288)"/>
+            <rect x="310" y="285" width="16" height="11" rx="3" fill="#C8924A" transform="rotate(-18 310 285)"/>
+          </g>
+          <!-- strawberries -->
+          <g>
+            <path d="M185 250 Q195 235 205 250 Q210 265 195 272 Q180 265 185 250Z" fill="#E8474A"/>
+            <path d="M185 250 Q195 235 205 250" stroke="#CC2A2D" stroke-width="1" fill="none"/>
+            <line x1="195" y1="235" x2="195" y2="228" stroke="#3A7D44" stroke-width="2"/>
+            <path d="M190 228 Q195 224 200 228" stroke="#3A7D44" stroke-width="1.5" fill="none"/>
+          </g>
+          <!-- blueberries -->
+          <circle cx="250" cy="245" r="9" fill="#4A4A8C"/>
+          <circle cx="265" cy="240" r="8" fill="#5A5AA0"/>
+          <circle cx="238" cy="241" r="7" fill="#3A3A7C"/>
+          <!-- raspberries -->
+          <g transform="translate(305,248)">
+            <circle cx="0" cy="0" r="10" fill="#D44060"/>
+            <circle cx="-4" cy="-2" r="4" fill="#E05070"/>
+            <circle cx="4" cy="-2" r="4" fill="#E05070"/>
+            <circle cx="0" cy="4" r="4" fill="#E05070"/>
+            <circle cx="-4" cy="6" r="3.5" fill="#D44060"/>
+            <circle cx="4" cy="6" r="3.5" fill="#D44060"/>
+          </g>
+          <!-- honey drizzle -->
+          <path d="M160 252 Q180 260 200 248 Q220 238 240 255 Q260 270 280 252" stroke="#E8C050" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <!-- more berries scattered -->
+          <circle cx="175" cy="300" r="7" fill="#4A4A8C" opacity="0.8"/>
+          <circle cx="325" cy="298" r="6" fill="#E8474A" opacity="0.8"/>
+          <circle cx="210" cy="308" r="5" fill="#5A5AA0" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Slide 2: Cocoa -->
+    <div class="hero-slide slide-cocoa" id="slide-1">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          High Fiber Formula
+        </div>
+        <h1 class="hero-title">Cocoa Fiber<br><em>Crunch</em></h1>
+        <p class="hero-tagline">18g Protein &nbsp;•&nbsp; High Fiber &nbsp;•&nbsp; Rich Cocoa</p>
+        <a href="#cocoa" class="hero-btn">Shop Now</a>
+      </div>
+      <div class="hero-bowl-wrap">
+        <svg class="bowl-svg" viewBox="0 0 480 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="240" cy="440" rx="180" ry="20" fill="rgba(0,0,0,0.3)"/>
+          <path d="M60 230 Q60 400 240 420 Q420 400 420 230 Z" fill="#EDE8E0"/>
+          <ellipse cx="240" cy="230" rx="180" ry="40" fill="#E0DDD6"/>
+          <ellipse cx="240" cy="228" rx="176" ry="37" fill="#F0EDE8"/>
+          <!-- yogurt dark -->
+          <ellipse cx="240" cy="280" rx="155" ry="85" fill="#FDF9F5"/>
+          <!-- cocoa granola -->
+          <rect x="140" y="258" width="20" height="13" rx="3" fill="#5C3018" transform="rotate(-12 140 258)"/>
+          <rect x="168" y="272" width="24" height="11" rx="3" fill="#4A2810" transform="rotate(8 168 272)"/>
+          <rect x="215" y="256" width="18" height="12" rx="3" fill="#6B3C20" transform="rotate(-6 215 256)"/>
+          <rect x="252" y="263" width="22" height="13" rx="3" fill="#5C3018" transform="rotate(18 252 263)"/>
+          <rect x="288" y="268" width="20" height="11" rx="3" fill="#4A2810" transform="rotate(-14 288 268)"/>
+          <rect x="148" y="286" width="17" height="11" rx="3" fill="#6B3C20" transform="rotate(6 148 286)"/>
+          <!-- coconut flakes -->
+          <rect x="190" y="242" width="28" height="5" rx="2" fill="#F5F0E8" transform="rotate(-20 190 242)" opacity="0.9"/>
+          <rect x="260" y="248" width="24" height="4" rx="2" fill="#EDE8E0" transform="rotate(15 260 248)" opacity="0.9"/>
+          <rect x="230" y="303" width="22" height="4" rx="2" fill="#F5F0E8" transform="rotate(-8 230 303)" opacity="0.9"/>
+          <!-- cacao nibs -->
+          <circle cx="175" cy="260" r="5" fill="#2C1A0E"/>
+          <circle cx="305" cy="255" r="4" fill="#2C1A0E"/>
+          <circle cx="248" cy="248" r="5" fill="#3A2212"/>
+          <circle cx="220" cy="300" r="4" fill="#2C1A0E"/>
+          <!-- almonds -->
+          <path d="M155 305 Q162 296 170 305 Q170 316 162 316 Q155 316 155 305Z" fill="#D4A060"/>
+          <path d="M308 298 Q315 289 323 298 Q323 309 315 309 Q308 309 308 298Z" fill="#C8924A"/>
+          <!-- cocoa dust -->
+          <ellipse cx="240" cy="268" rx="100" ry="20" fill="#5C3018" opacity="0.15"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Slide 3: Almond -->
+    <div class="hero-slide slide-almond" id="slide-2">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          Premium Nut Blend
+        </div>
+        <h1 class="hero-title">Almond Protein<br><em>Granola</em></h1>
+        <p class="hero-tagline">22g Protein &nbsp;•&nbsp; Healthy Fats &nbsp;•&nbsp; Premium Nuts</p>
+        <a href="#almond" class="hero-btn">Shop Now</a>
+      </div>
+      <div class="hero-bowl-wrap">
+        <svg class="bowl-svg" viewBox="0 0 480 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="240" cy="440" rx="180" ry="20" fill="rgba(0,0,0,0.3)"/>
+          <path d="M60 230 Q60 400 240 420 Q420 400 420 230 Z" fill="#EEE4D5"/>
+          <ellipse cx="240" cy="230" rx="180" ry="40" fill="#E5D8C5"/>
+          <ellipse cx="240" cy="228" rx="176" ry="37" fill="#F4EEE4"/>
+          <ellipse cx="240" cy="280" rx="155" ry="85" fill="#FFFEF8"/>
+          <!-- golden granola clusters -->
+          <rect x="142" y="260" width="22" height="14" rx="4" fill="#D4A040" transform="rotate(-10 142 260)"/>
+          <rect x="172" y="274" width="26" height="12" rx="4" fill="#C89030" transform="rotate(12 172 274)"/>
+          <rect x="218" y="258" width="20" height="13" rx="4" fill="#E0B050" transform="rotate(-5 218 258)"/>
+          <rect x="254" y="265" width="24" height="14" rx="4" fill="#D4A040" transform="rotate(16 254 265)"/>
+          <rect x="290" y="270" width="22" height="12" rx="4" fill="#C89030" transform="rotate(-12 290 270)"/>
+          <!-- almonds -->
+          <path d="M160 248 Q170 234 180 248 Q180 264 170 265 Q160 264 160 248Z" fill="#C8924A"/>
+          <path d="M163" y1="265" x2="177" y2="265 stroke="#B07840" stroke-width="1" fill="none"/>
+          <path d="M168 252 Q170 248 172 252" stroke="#906020" stroke-width="1.5" fill="none"/>
+          <path d="M295 242 Q305 228 315 242 Q315 258 305 259 Q295 258 295 242Z" fill="#D4A060"/>
+          <!-- pecans -->
+          <path d="M200 302 Q210 290 225 295 Q235 305 225 315 Q210 320 200 310 Q196 306 200 302Z" fill="#8B5E3C"/>
+          <path d="M260 296 Q270 284 285 289 Q295 299 285 309 Q270 314 260 304 Q256 300 260 296Z" fill="#7A5030"/>
+          <!-- seeds -->
+          <ellipse cx="235" cy="248" rx="4" ry="6" fill="#8B6040" transform="rotate(30 235 248)"/>
+          <ellipse cx="248" cy="308" rx="3" ry="5" fill="#7A5030" transform="rotate(-20 248 308)"/>
+          <ellipse cx="185" cy="295" rx="3" ry="5" fill="#8B6040" transform="rotate(10 185 295)"/>
+          <!-- honey -->
+          <path d="M155 260 Q180 268 210 255 Q235 244 260 260 Q285 274 310 258" stroke="#E8C050" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Slide dots -->
+  <div class="hero-slide-dots">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+    <div class="dot" onclick="goToSlide(2)"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-img-bg">
+      <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Elegant arrangement visual -->
+        <rect width="400" height="500" fill="#F4EBE8"/>
+        <!-- Large decorative bowl -->
+        <ellipse cx="200" cy="300" rx="160" ry="45" fill="#E0D0CC"/>
+        <path d="M40 295 Q40 430 200 450 Q360 430 360 295 Z" fill="#EDE4E0"/>
+        <ellipse cx="200" cy="295" rx="160" ry="42" fill="#F8F0EC"/>
+        <ellipse cx="200" cy="320" rx="140" ry="75" fill="#FFFDF8"/>
+        <!-- granola in bowl -->
+        <rect x="110" y="305" width="20" height="12" rx="3" fill="#C8924A" transform="rotate(-10 110 305)"/>
+        <rect x="140" y="315" width="24" height="11" rx="3" fill="#D4A060" transform="rotate(8 140 315)"/>
+        <rect x="185" y="302" width="18" height="12" rx="3" fill="#B87030" transform="rotate(-5 185 302)"/>
+        <rect x="222" y="308" width="22" height="13" rx="3" fill="#C8924A" transform="rotate(14 222 308)"/>
+        <rect x="264" y="312" width="20" height="11" rx="3" fill="#D4A060" transform="rotate(-12 264 312)"/>
+        <!-- fruits -->
+        <circle cx="165" cy="295" r="10" fill="#4A4A8C"/>
+        <circle cx="240" cy="293" r="9" fill="#E8474A"/>
+        <path d="M280 285 Q290 270 300 285 Q300 300 290 302 Q280 300 280 285Z" fill="#E8474A"/>
+        <!-- oat flakes scattered -->
+        <rect x="145" y="280" width="22" height="4" rx="2" fill="#D4A060" transform="rotate(-18 145 280)" opacity="0.7"/>
+        <rect x="230" y="276" width="20" height="4" rx="2" fill="#C8924A" transform="rotate(12 230 276)" opacity="0.7"/>
+        <!-- honey pour line -->
+        <path d="M140 298 Q170 306 200 296 Q228 287 255 300" stroke="#E8C050" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- premium label -->
+        <rect x="80" y="80" width="240" height="120" rx="3" fill="white" opacity="0.9"/>
+        <rect x="80" y="80" width="240" height="3" fill="#C9A84C"/>
+        <text x="200" y="116" text-anchor="middle" font-family="serif" font-size="11" fill="#6E2132" letter-spacing="4" font-weight="600">NOURA</text>
+        <text x="200" y="140" text-anchor="middle" font-family="serif" font-size="18" fill="#4A1422" font-style="italic">Protein Granola</text>
+        <text x="200" y="162" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#9B7080" letter-spacing="3">PREMIUM · CRAFTED · NUTRITIOUS</text>
+        <line x1="120" y1="175" x2="280" y2="175" stroke="#E8D6D8" stroke-width="1"/>
+        <text x="200" y="192" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C9A84C" letter-spacing="2">MIAMI, FLORIDA</text>
+        <!-- decorative elements -->
+        <circle cx="60" cy="100" r="30" fill="#E8D6D8" opacity="0.5"/>
+        <circle cx="360" cy="400" r="50" fill="#E8D6D8" opacity="0.3"/>
+        <circle cx="340" cy="90" r="20" fill="#F8F2EA" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <span class="section-eyebrow fade-up">Our Story</span>
+    <h2 class="section-title fade-up delay-1">Nutrition Without<br><em>Compromise</em></h2>
+    <div class="divider-gold fade-up delay-2"></div>
+    <p class="fade-up delay-2">Noura was born from a simple belief: that food crafted with care, premium ingredients, and honest nutrition could taste extraordinary. We refused to choose between indulgence and wellness.</p>
+    <p class="fade-up delay-3">Every batch is formulated by nutrition scientists and tasted by food lovers. High-protein, low sugar, no artificial anything — just real ingredients, beautifully combined for the way you live.</p>
+
+    <div class="about-pillars">
+      <div class="pillar fade-up delay-2">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="2"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="pillar-text">
+          <h4>High Protein Formulas</h4>
+          <p>18–22g of protein per serving to fuel your goals</p>
+        </div>
+      </div>
+      <div class="pillar fade-up delay-3">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="2"><path d="M12 2C8 2 5 5.5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.5-3-7-7-7z"/></svg>
+        </div>
+        <div class="pillar-text">
+          <h4>Real Premium Ingredients</h4>
+          <p>Real fruit, premium nuts, organic oats — nothing fake</p>
+        </div>
+      </div>
+      <div class="pillar fade-up delay-3">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="2"><path d="M12 3v1m0 16v1M3 12h1m16 0h1M5.6 5.6l.7.7m12.1 12.1.7.7M18.4 5.6l-.7.7M6.3 18.4l-.7.7"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <div class="pillar-text">
+          <h4>No Added Sugar</h4>
+          <p>Naturally sweetened; maximum nutrition, zero compromise</p>
+        </div>
+      </div>
+      <div class="pillar fade-up delay-4">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="pillar-text">
+          <h4>Active Lifestyles</h4>
+          <p>Designed for athletes, professionals, and the health-conscious</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <span class="section-eyebrow fade-up">Why Choose Noura</span>
+  <h2 class="section-title fade-up delay-1">Crafted for <em>Peak Performance</em></h2>
+  <div class="divider-gold fade-up delay-2" style="margin: 24px auto 16px;"></div>
+  <p class="benefits-sub fade-up delay-2">Every ingredient serves a purpose. Every serving earns its place.</p>
+
+  <div class="benefits-grid">
+    <div class="benefit-card fade-up delay-1">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M6.5 6.5C5.5 7 4 8 4 10c0 4 8 10 8 10s8-6 8-10c0-2-1.5-3-2.5-3.5"/><path d="M12 4v6m-3-3l3 3 3-3"/></svg>
+      </div>
+      <h3>High Protein</h3>
+      <p>18–22g of premium protein per serving. Supports muscle synthesis and keeps you full longer.</p>
+    </div>
+    <div class="benefit-card fade-up delay-2">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3>No Added Sugar</h3>
+      <p>Sweetened only with natural fruit and minimal honey. Your macros stay clean, your taste buds stay happy.</p>
+    </div>
+    <div class="benefit-card fade-up delay-3">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M3 12h18M3 6h18M3 18h18"/><path d="M8 6v12M16 6v12"/></svg>
+      </div>
+      <h3>Rich in Fiber</h3>
+      <p>Up to 8g of dietary fiber per serving. Promotes gut health and sustained energy release.</p>
+    </div>
+    <div class="benefit-card fade-up delay-1">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+      </div>
+      <h3>Premium Ingredients</h3>
+      <p>Organic oats, real freeze-dried fruit, cold-pressed oils, and single-origin nuts — sourced with integrity.</p>
+    </div>
+    <div class="benefit-card fade-up delay-2">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M12 2C9 5 6 9 6 13a6 6 0 0012 0c0-4-3-8-6-11z"/></svg>
+      </div>
+      <h3>Muscle Recovery</h3>
+      <p>Essential amino acids and complex carbs work together to accelerate post-workout recovery.</p>
+    </div>
+    <div class="benefit-card fade-up delay-3">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h3>Long Lasting Energy</h3>
+      <p>Low glycemic index carbohydrates provide steady, sustained energy without the crash.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-intro">
+    <div>
+      <span class="section-eyebrow fade-up">Our Collection</span>
+      <h2 class="section-title fade-up delay-1">Three Flavors,<br><em>One Standard</em></h2>
+      <div class="divider-gold fade-up delay-2"></div>
+    </div>
+    <p style="max-width:320px; font-size:14px; color: var(--text-light); font-weight:300; line-height:1.8;" class="fade-up delay-2">Each formula crafted for a different craving, the same commitment to quality and nutrition.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Berry -->
+    <div class="product-card fade-up delay-1" id="berry">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(160deg, #EDD6D8 0%, #C8A0A8 100%);">
+          <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Package -->
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="#6E2132"/>
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+            <rect x="92" y="32" width="136" height="206" rx="5" fill="#7A2838"/>
+            <!-- window of granola -->
+            <rect x="100" y="110" width="120" height="80" rx="4" fill="rgba(255,255,255,0.1)"/>
+            <!-- granola in window -->
+            <rect x="108" y="118" width="14" height="9" rx="2" fill="#C8924A" transform="rotate(-8 108 118)"/>
+            <rect x="128" y="124" width="16" height="8" rx="2" fill="#D4A060" transform="rotate(10 128 124)"/>
+            <rect x="152" y="116" width="12" height="9" rx="2" fill="#B87030" transform="rotate(-5 152 116)"/>
+            <rect x="170" y="122" width="14" height="8" rx="2" fill="#C8924A" transform="rotate(14 170 122)"/>
+            <circle cx="118" cy="140" r="6" fill="#4A4A8C"/>
+            <circle cx="144" cy="136" r="5" fill="#E8474A"/>
+            <circle cx="168" cy="142" r="5" fill="#5A5AA0"/>
+            <path d="M188 130 Q195 120 202 130 Q202 142 195 143 Q188 142 188 130Z" fill="#E8474A" width="12" height="15"/>
+            <!-- label area -->
+            <text x="160" y="66" text-anchor="middle" font-family="serif" font-size="8" fill="#C9A84C" letter-spacing="4">NOURA</text>
+            <text x="160" y="86" text-anchor="middle" font-family="serif" font-size="13" fill="white" font-style="italic">Berry Protein</text>
+            <text x="160" y="103" text-anchor="middle" font-family="serif" font-size="13" fill="white">Crunch</text>
+            <line x1="100" y1="108" x2="220" y2="108" stroke="#C9A84C" stroke-width="0.5" opacity="0.6"/>
+            <!-- macros -->
+            <text x="160" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.7)" letter-spacing="1">20G PROTEIN  •  NO SUGAR</text>
+            <text x="160" y="228" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.45)" letter-spacing="2">REAL BERRIES  •  GLUTEN FREE</text>
+            <!-- bottom gold bar -->
+            <rect x="80" y="238" width="160" height="12" rx="0" fill="#C9A84C" opacity="0.8"/>
+            <text x="160" y="247" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" letter-spacing="3">NET WT 12 OZ (340g)</text>
+          </svg>
+        </div>
+        <div class="product-badge">Best Seller</div>
+      </div>
+      <div class="product-body">
+        <p class="product-tagline">Real Berry Blend</p>
+        <h3 class="product-name">Berry Protein Crunch</h3>
+        <div class="nutrition-pills">
+          <span class="pill">20g Protein</span>
+          <span class="pill">No Added Sugar</span>
+          <span class="pill">Real Berries</span>
+          <span class="pill">Gluten Free</span>
+        </div>
+        <div class="ingredients-list">
+          <strong>Key Ingredients</strong>
+          Organic rolled oats, whey protein isolate, freeze-dried strawberries &amp; blueberries, organic honey, chia seeds, flaxseed, pure vanilla extract
+        </div>
+        <a href="#contact" class="btn-primary">Buy Now — $24.99</a>
+      </div>
+    </div>
+
+    <!-- Cocoa -->
+    <div class="product-card fade-up delay-2" id="cocoa">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(160deg, #D4C0A8 0%, #8B6040 100%);">
+          <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="#2C1A0E"/>
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+            <rect x="92" y="32" width="136" height="206" rx="5" fill="#3A2210"/>
+            <rect x="100" y="110" width="120" height="80" rx="4" fill="rgba(255,255,255,0.08)"/>
+            <!-- cocoa granola window -->
+            <rect x="108" y="118" width="15" height="10" rx="2" fill="#5C3018" transform="rotate(-10 108 118)"/>
+            <rect x="130" y="125" width="18" height="9" rx="2" fill="#4A2810" transform="rotate(8 130 125)"/>
+            <rect x="154" y="116" width="13" height="10" rx="2" fill="#6B3C20" transform="rotate(-6 154 116)"/>
+            <rect x="172" y="124" width="15" height="9" rx="2" fill="#5C3018" transform="rotate(14 172 124)"/>
+            <!-- coconut flakes -->
+            <rect x="112" y="142" width="20" height="4" rx="2" fill="#EDE8E0" transform="rotate(-15 112 142)" opacity="0.9"/>
+            <rect x="172" y="138" width="18" height="3" rx="2" fill="#F5F0E8" transform="rotate(10 172 138)" opacity="0.9"/>
+            <!-- cacao nibs -->
+            <circle cx="148" cy="148" r="4" fill="#1A0E06"/>
+            <circle cx="195" cy="144" r="3.5" fill="#1A0E06"/>
+            <text x="160" y="66" text-anchor="middle" font-family="serif" font-size="8" fill="#C9A84C" letter-spacing="4">NOURA</text>
+            <text x="160" y="86" text-anchor="middle" font-family="serif" font-size="13" fill="white" font-style="italic">Cocoa Fiber</text>
+            <text x="160" y="103" text-anchor="middle" font-family="serif" font-size="13" fill="white">Crunch</text>
+            <line x1="100" y1="108" x2="220" y2="108" stroke="#C9A84C" stroke-width="0.5" opacity="0.6"/>
+            <text x="160" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.7)" letter-spacing="1">18G PROTEIN  •  8G FIBER</text>
+            <text x="160" y="228" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.45)" letter-spacing="2">RICH COCOA  •  PLANT BASED</text>
+            <rect x="80" y="238" width="160" height="12" rx="0" fill="#C9A84C" opacity="0.8"/>
+            <text x="160" y="247" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" letter-spacing="3">NET WT 12 OZ (340g)</text>
+          </svg>
+        </div>
+        <div class="product-badge">High Fiber</div>
+      </div>
+      <div class="product-body">
+        <p class="product-tagline">Cocoa & Coconut</p>
+        <h3 class="product-name">Cocoa Fiber Crunch</h3>
+        <div class="nutrition-pills">
+          <span class="pill">18g Protein</span>
+          <span class="pill">8g Fiber</span>
+          <span class="pill">Rich Cocoa</span>
+          <span class="pill">Plant Based</span>
+        </div>
+        <div class="ingredients-list">
+          <strong>Key Ingredients</strong>
+          Organic oats, pea protein, raw cacao powder, coconut flakes, cacao nibs, almonds, organic coconut oil, dates
+        </div>
+        <a href="#contact" class="btn-primary">Buy Now — $24.99</a>
+      </div>
+    </div>
+
+    <!-- Almond -->
+    <div class="product-card fade-up delay-3" id="almond">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(160deg, #EDE0CC 0%, #C8A870 100%);">
+          <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="#4A2C10"/>
+            <rect x="80" y="20" width="160" height="230" rx="8" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+            <rect x="92" y="32" width="136" height="206" rx="5" fill="#5A3818"/>
+            <rect x="100" y="110" width="120" height="80" rx="4" fill="rgba(255,255,255,0.1)"/>
+            <!-- almond granola window -->
+            <rect x="108" y="118" width="16" height="11" rx="3" fill="#D4A040" transform="rotate(-10 108 118)"/>
+            <rect x="130" y="124" width="20" height="10" rx="3" fill="#C89030" transform="rotate(10 130 124)"/>
+            <rect x="156" y="116" width="14" height="11" rx="3" fill="#E0B050" transform="rotate(-6 156 116)"/>
+            <rect x="175" y="122" width="17" height="10" rx="3" fill="#D4A040" transform="rotate(14 175 122)"/>
+            <!-- almonds in window -->
+            <path d="M112 142 Q118 133 124 142 Q124 153 118 154 Q112 153 112 142Z" fill="#C8924A"/>
+            <path d="M190 136 Q196 127 202 136 Q202 147 196 148 Q190 147 190 136Z" fill="#D4A060"/>
+            <!-- seeds -->
+            <ellipse cx="148" cy="145" rx="3" ry="5" fill="#7A5030" transform="rotate(25 148 145)"/>
+            <ellipse cx="168" cy="140" rx="2.5" ry="4" fill="#8B6040" transform="rotate(-15 168 140)"/>
+            <text x="160" y="66" text-anchor="middle" font-family="serif" font-size="8" fill="#C9A84C" letter-spacing="4">NOURA</text>
+            <text x="160" y="86" text-anchor="middle" font-family="serif" font-size="13" fill="white" font-style="italic">Almond Protein</text>
+            <text x="160" y="103" text-anchor="middle" font-family="serif" font-size="13" fill="white">Granola</text>
+            <line x1="100" y1="108" x2="220" y2="108" stroke="#C9A84C" stroke-width="0.5" opacity="0.6"/>
+            <text x="160" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.7)" letter-spacing="1">22G PROTEIN  •  HEALTHY FATS</text>
+            <text x="160" y="228" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.45)" letter-spacing="2">PREMIUM NUTS  •  KETO FRIENDLY</text>
+            <rect x="80" y="238" width="160" height="12" rx="0" fill="#C9A84C" opacity="0.8"/>
+            <text x="160" y="247" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" letter-spacing="3">NET WT 12 OZ (340g)</text>
+          </svg>
+        </div>
+        <div class="product-badge">22g Protein</div>
+      </div>
+      <div class="product-body">
+        <p class="product-tagline">Premium Nut Blend</p>
+        <h3 class="product-name">Almond Protein Granola</h3>
+        <div class="nutrition-pills">
+          <span class="pill">22g Protein</span>
+          <span class="pill">Premium Almonds</span>
+          <span class="pill">Healthy Fats</span>
+          <span class="pill">Keto Friendly</span>
+        </div>
+        <div class="ingredients-list">
+          <strong>Key Ingredients</strong>
+          Organic oats, whey & almond protein blend, whole almonds, pecans, pumpkin seeds, sunflower seeds, organic maple syrup, vanilla extract
+        </div>
+        <a href="#contact" class="btn-primary">Buy Now — $26.99</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-eyebrow">What They're Saying</span>
+  <h2 class="section-title fade-up">Real People,<br><em>Real Results</em></h2>
+  <div class="divider-gold"></div>
+
+  <div class="rating-summary fade-up">
+    <div class="stars-big">★★★★★</div>
+    <div class="rating-num">4.9</div>
+    <div class="rating-count">/ 5 &nbsp;·&nbsp; 2,400+ reviews</div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I've tried dozens of protein granolas. Noura is in a completely different league. The Berry Crunch tastes like a gourmet dessert — and I'm still hitting my macros. Switched my entire team to it."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" fill="#C8924A"/>
+            <circle cx="22" cy="16" r="8" fill="#8B5E30"/>
+            <path d="M6 42 Q6 28 22 28 Q38 28 38 42" fill="#8B5E30"/>
+          </svg>
+        </div>
+        <div>
+          <p class="author-name">Marcus Reid</p>
+          <p class="author-role">Pro Triathlete, Miami FL</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-up delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"My morning routine changed completely. The Almond Granola keeps me full until 2pm, the taste is incredible, and I love that I can pronounce every ingredient. Worth every cent — absolutely premium."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" fill="#E8A090"/>
+            <circle cx="22" cy="16" r="8" fill="#C07060"/>
+            <path d="M6 42 Q6 28 22 28 Q38 28 38 42" fill="#C07060"/>
+          </svg>
+        </div>
+        <div>
+          <p class="author-name">Sofia Almendros</p>
+          <p class="author-role">Fitness Coach &amp; Influencer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-up delay-3">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Between meetings, flights, and constant deadlines — I need food that's fast, nutritious, and doesn't taste like cardboard. The Cocoa Crunch is my absolute staple. Noura gets busy professionals."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" fill="#7090B8"/>
+            <circle cx="22" cy="16" r="8" fill="#4A6888"/>
+            <path d="M6 42 Q6 28 22 28 Q38 28 38 42" fill="#4A6888"/>
+          </svg>
+        </div>
+        <div>
+          <p class="author-name">Daniel Park</p>
+          <p class="author-role">VP Strategy, NYC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <span class="section-eyebrow fade-up">Get in Touch</span>
+    <h2 class="section-title fade-up delay-1">Order &amp; <em>Inquiries</em></h2>
+    <div class="divider-gold fade-up delay-2"></div>
+
+    <p style="font-size:15px; color:var(--text-light); font-weight:300; line-height:1.8; margin-bottom:40px;" class="fade-up delay-2">Ready to make Noura part of your daily ritual? Reach out — we're here for wholesale inquiries, custom orders, and anything in between.</p>
+
+    <div class="contact-info-item fade-up delay-2">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="contact-detail">
+        <h4>WhatsApp</h4>
+        <a href="https://wa.me/13055557824">+1 (305) 555-7824</a>
+      </div>
+    </div>
+
+    <div class="contact-info-item fade-up delay-3">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="contact-detail">
+        <h4>Email</h4>
+        <a href="mailto:hello@nouragranola.com">hello@nouragranola.com</a>
+      </div>
+    </div>
+
+    <div class="contact-info-item fade-up delay-4">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6E2132" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="contact-detail">
+        <h4>Address</h4>
+        <p>1450 Brickell Avenue<br>Miami, Florida 33131<br>United States</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form fade-up delay-2">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+1 (000) 000-0000">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your order, wholesale inquiry, or anything else..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="handleSubmit(this)" style="cursor:pointer;">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>NOURA</h3>
+      <p>Premium protein granola crafted in Miami for those who refuse to compromise on nutrition or flavor. Real ingredients. Real results.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#berry">Berry Protein Crunch</a></li>
+        <li><a href="#cocoa">Cocoa Fiber Crunch</a></li>
+        <li><a href="#almond">Almond Protein Granola</a></li>
+        <li><a href="#products">View All</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#benefits">Nutrition</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Wholesale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/13055557824">WhatsApp</a></li>
+        <li><a href="mailto:hello@nouragranola.com">Email Us</a></li>
+        <li><a href="#contact">Miami, FL</a></li>
+        <li><a href="#contact">Order Now</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Noura Granola. All rights reserved. Miami, Florida.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Hero slider
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % slides.length);
+  }
+
+  setInterval(nextSlide, 4000);
+
+  // Scroll animations
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2E7D32';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
